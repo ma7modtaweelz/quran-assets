@@ -14,12 +14,15 @@ if (manifest.version !== 'v1.1.1' || manifest.pageCount !== 604 || manifest.ayah
 for (const file of manifest.files) {
   const finalPath = path.join(base, file.path);
   const isSvg = file.path.endsWith('.svg');
-  const transportPath = isSvg ? `${finalPath}.br.b64` : finalPath;
-  let bytes = await fs.readFile(transportPath);
-  if (isSvg) {
-    bytes = zlib.brotliDecompressSync(Buffer.from(bytes.toString('utf8').trim(), 'base64'));
+  const transportPath = `${finalPath}.br.b64`;
+  let bytes;
+  if (isSvg && !(await fs.access(finalPath).then(() => true, () => false))) {
+    const encoded = await fs.readFile(transportPath, 'utf8');
+    bytes = zlib.brotliDecompressSync(Buffer.from(encoded.trim(), 'base64'));
     await fs.writeFile(finalPath, bytes);
     await fs.unlink(transportPath);
+  } else {
+    bytes = await fs.readFile(finalPath);
   }
   if (bytes.length !== file.bytes || digest(bytes) !== file.sha256) {
     throw new Error(`Committed asset integrity check failed: ${file.path}`);
