@@ -14,10 +14,10 @@ if (manifest.version !== 'v1.1.1' || manifest.pageCount !== 604 || manifest.ayah
 for (const file of manifest.files) {
   const finalPath = path.join(base, file.path);
   const isSvg = file.path.endsWith('.svg');
-  const transportPath = isSvg ? `${finalPath}.br` : finalPath;
+  const transportPath = isSvg ? `${finalPath}.br.b64` : finalPath;
   let bytes = await fs.readFile(transportPath);
   if (isSvg) {
-    bytes = zlib.brotliDecompressSync(bytes);
+    bytes = zlib.brotliDecompressSync(Buffer.from(bytes.toString('utf8').trim(), 'base64'));
     await fs.writeFile(finalPath, bytes);
     await fs.unlink(transportPath);
   }
