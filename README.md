@@ -1,13 +1,13 @@
-# Quran Mushaf assets
+# Quran assets
 
-Immutable mirror of the Hafs KFGQPC Mushaf SVG artwork and ayah polygon metadata from [quran-ws/quran-svg v1.1.1](https://github.com/quran-ws/quran-svg/releases/tag/v1.1.1).
+This public repository hosts the Hafs KFGQPC Madani Mushaf pages used by the Quran application.
 
-- Upstream commit: `3ff27b46cecb0c0519d77531d9c868a579d1f623`
-- 604 SVG pages and 604 matching JSON coordinate files
-- 6,236 canonical ayah polygons; page index derived from the same verified coordinate release
-- Every source page file was checked against the upstream release manifest SHA-256 before publication.
-- The `deploy-pages` workflow downloads the pinned assets, verifies every checksum, and publishes them to GitHub Pages. The binary payload is generated for Pages deployment rather than stored in Git history.
-- Coordinates are served without transformation. JSON page numbers are authoritative for this SVG edition.
-- The full upstream license and artwork terms are in [licenses](licenses/). KFGQPC artwork remains subject to its publisher terms reproduced there.
+- 604 original SVG pages and 604 matching Ayah-coordinate JSON files.
+- 6,236 canonical Ayahs with polygons checked against each corresponding SVG.
+- Artwork and coordinates are pinned to [quran-ws/quran-svg v1.1.1](https://github.com/quran-ws/quran-svg/releases/tag/v1.1.1), commit `3ff27b46cecb0c0519d77531d9c868a579d1f623`.
+- Every committed page is checked against the upstream release manifest SHA-256.
+- `mushaf/hafs-kfqc/v1/page-index.json` maps canonical `surah:ayah` keys to this edition’s page numbers.
+- The Pages workflow uses the assets committed in this repository; it does not contact an upstream asset host.
+- Quran.ws metadata and polygon data are CC BY 4.0 with product attribution waived. KFGQPC artwork terms are retained in [`licenses/`](licenses/).
 
-Base path: `mushaf/hafs-kfqc/v1/`.
+Published base path: `mushaf/hafs-kfqc/v1/`.
